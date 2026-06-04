@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advanced User Management System</title>
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" />
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- HEADER -->
+
+    <div class="header">
+
+        <div>
+            <h1>
+                <i class="fa-solid fa-users"></i>
+                User Management System
+            </h1>
+
+            <p>Professional Responsive CRUD Application</p>
+        </div>
+
+        <button class="save-btn export-btn" onclick="downloadData()">
+            <i class="fa-solid fa-download"></i>
+            Export Data
+        </button>
+
+    </div>
+
+    <!-- STATS -->
+
+    <div class="stats">
+
+        <div class="stat-box">
+            <h3 id="totalUsers">0</h3>
+            <p>Total Users</p>
+        </div>
+
+        <div class="stat-box">
+            <h3 id="adultUsers">0</h3>
+            <p>Adults</p>
+        </div>
+
+        <div class="stat-box">
+            <h3 id="minorUsers">0</h3>
+            <p>Minors</p>
+        </div>
+
+    </div>
+
+    <!-- MAIN -->
+
+    <div class="container">
+
+        <!-- FORM SECTION -->
+
+        <div class="card">
+
+            <h2>Add / Update User</h2>
+
+            <div class="input-group">
+                <i class="fa-solid fa-user"></i>
+                <input type="text" id="name" placeholder="Enter Full Name">
+            </div>
+
+            <div class="input-group">
+                <i class="fa-solid fa-envelope"></i>
+                <input type="email" id="email" placeholder="Enter Email">
+            </div>
+
+            <div class="input-group">
+                <i class="fa-solid fa-user-clock"></i>
+                <input type="number" id="age" placeholder="Enter Age">
+            </div>
+
+            <div class="input-group">
+                <i class="fa-solid fa-lock"></i>
+                <input type="password" id="password" placeholder="Enter Password">
+            </div>
+
+            <button class="save-btn" onclick="addUser()">
+                <i class="fa-solid fa-floppy-disk"></i>
+                Save User
+            </button>
+
+        </div>
+
+        <!-- TABLE SECTION -->
+
+        <div class="card">
+
+            <h2>User List</h2>
+
+            <!-- SEARCH -->
+
+            <div class="search-box">
+                <i class="fa-solid fa-magnifying-glass"></i>
+
+                <input type="text" id="search" placeholder="Search users..." onkeyup="searchUser()">
+            </div>
+
+            <!-- TABLE -->
+
+            <div class="table-container">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Age</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="userTable">
+
+                        <tr>
+                            <td colspan="5" class="empty">
+                                No users added yet
+                            </td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- JS -->
+    <script src="script.js"></script>
+
+</body>
+
+</html>
